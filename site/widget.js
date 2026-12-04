@@ -129,7 +129,7 @@
       const score = hit / Math.sqrt(Math.max(1, asked.size) * Math.max(1, qw.size));
       if (score > bestScore) { best = item; bestScore = score; }
     }
-    const others = replayData.items.filter((i) => !i.product && i !== best).sort(() => Math.random() - 0.5).slice(0, 3).map((i) => i.q);
+    const others = replayData.items.filter((i) => !i.product && i !== best && !/@|^(yes|i.m)b/i.test(i.q) && i.q.length < 80).sort(() => Math.random() - 0.5).slice(0, 3).map((i) => i.q);
     await new Promise((r) => setTimeout(r, 700 + Math.random() * 700)); // feel like a reply, not a lookup
     if (!best || bestScore < 0.28) {
       return { answer: "This is the **static preview**, which replays answers recorded from the real AI agent, and I don't have a recording close to that question. Try one of these, or ask about a product from its card:", sources: [], action: "none", suggestions: others, replay: true };
