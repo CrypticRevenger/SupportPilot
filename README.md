@@ -2,6 +2,8 @@
 
 # 🍃 SupportPilot
 
+[![tests](https://github.com/CrypticRevenger/SupportPilot/actions/workflows/tests.yml/badge.svg)](https://github.com/CrypticRevenger/SupportPilot/actions/workflows/tests.yml)
+
 **An AI customer-support agent you add to any website with one line of code.**
 It answers from your own documents with citations, captures sales leads, and hands
 urgent or unresolved issues to a human, with a dashboard to see all of it.
@@ -119,7 +121,7 @@ the store, the widget and the admin dashboard, running with **answers recorded f
 Every product's "Ask Leafy about this" button has its own recorded answer. For live answers to any question, run it locally or with Docker.
 The store and brand are **fictional**.
 
-Rebuild the static site with `python scripts/build_static_site.py http://localhost:8001` against a server started with `DEMO_DATA=true`.
+Rebuild the static site with `python scripts/build_static_site.py http://localhost:8001` against a server started with `DEMO_DATA=true`, then push: the Pages workflow redeploys `site/` automatically.
 
 ## Project layout
 
