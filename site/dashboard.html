@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SupportPilot · Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{--g:#e2572b;--g2:#f2a541;--ink:#1c1f2a;--mut:#6b6a72;--line:#e7dfd2;--bg:#f7f2ea;--pine:#1f4d3a}
+  *{box-sizing:border-box}body{margin:0;font-family:"DM Sans",Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);display:flex;min-height:100vh}
+  aside{width:230px;background:#1c1f2a;color:#d6cfc3;padding:20px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+  .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:18px;padding:4px 10px 18px}
+  .brand i{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--g2),var(--g));display:grid;place-items:center;font-style:normal}
+  aside button{all:unset;cursor:pointer;padding:10px 12px;border-radius:10px;font-size:14px;display:flex;gap:10px;align-items:center}
+  aside button:hover{background:rgba(255,255,255,.06)}aside button.on{background:rgba(242,165,65,.16);color:#fff}
+  aside .ver{margin-top:auto;font-size:11px;color:#64748b;padding:10px}
+  main{flex:1;padding:28px 34px;min-width:0}
+  header{display:flex;align-items:center;gap:12px;margin-bottom:22px}header h1{font-size:28px;margin:0;font-family:Fraunces,Georgia,serif;letter-spacing:-.02em}
+  header .live{margin-left:auto;font-size:12px;color:var(--pine);background:#dfe9da;padding:6px 10px;border-radius:999px}
+  header a{font-size:13px;color:#fff;background:var(--g);padding:8px 14px;border-radius:10px;text-decoration:none}
+  .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+  .kpi small{color:var(--mut);font-size:12px}.kpi b{display:block;font-size:28px;margin-top:6px;font-family:Fraunces,Georgia,serif}.kpi em{font-style:normal;font-size:12px;color:var(--g)}
+  .row{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-top:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}.card h3{margin:0 0 12px;font-size:15px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;color:var(--mut);font-weight:600;font-size:12px;padding:8px;border-bottom:1px solid var(--line)}
+  td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}tr.click{cursor:pointer}tr.click:hover{background:#f8fafc}
+  .pill{font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px}
+  .open{background:#e0f2fe;color:#075985}.escalated,.high{background:#fef3c7;color:#92400e}.urgent{background:#fee2e2;color:#991b1b}
+  .resolved{background:#dcfce7;color:#166534}.normal{background:#f1f5f9;color:#475569}.in_progress{background:#ede9fe;color:#5b21b6}
+  .bar{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px}.bar span{width:90px;color:var(--mut)}
+  .bar div{height:10px;border-radius:6px;background:linear-gradient(90deg,var(--g2),var(--g))}
+  .drop{display:block;line-height:1.7;border:2px dashed #f2c29a;border-radius:16px;padding:26px;text-align:center;color:var(--mut);background:#fff7ef;cursor:pointer}
+  .drop b{color:var(--g)}input[type=text]{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;flex:1}
+  .btn{background:var(--g);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:13.5px;cursor:pointer}.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .flex{display:flex;gap:10px;align-items:center}
+  button,input,select,textarea{font-family:inherit}
+  .btn.ghost:hover{border-color:var(--g);color:var(--g)}
+  .ro-note{display:none;background:#fff7ef;border:1px solid #f2c29a;border-radius:12px;padding:12px 14px;color:var(--mut);font-size:13.5px;margin-top:12px}
+  body.ro .drop,body.ro #v-kb .flex,body.ro .btn.ghost{display:none}body.ro .ro-note{display:block}
+  .chat{display:flex;flex-direction:column;gap:10px;max-height:560px;overflow:auto}
+  .m{max-width:80%;padding:10px 12px;border-radius:12px;font-size:13.5px;line-height:1.5;white-space:pre-wrap}
+  .m.user{align-self:flex-end;background:var(--ink);color:#f7f2ea}.m.assistant{background:#f3ece1}
+  .meta{font-size:11px;color:var(--mut);margin-top:6px}
+  pre{background:#1c1f2a;color:#f6c98b;padding:16px;border-radius:12px;overflow:auto;font-size:13px}
+  .hidden{display:none}.muted{color:var(--mut);font-size:13px}
+  .hit{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;font-size:13px}.hit b{color:var(--g)}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand"><i>✦</i>SupportPilot</div>
+  <button data-v="overview" class="on">📊 Overview</button>
+  <button data-v="kb">📚 Knowledge base</button>
+  <button data-v="convs">💬 Conversations</button>
+  <button data-v="leads">🎯 Leads</button>
+  <button data-v="tickets">🎫 Tickets</button>
+  <button data-v="test">🔍 Retrieval tester</button>
+  <button data-v="install">🧩 Install widget</button>
+  <div class="ver">v1.0 · Hybrid RAG + agent actions</div>
+</aside>
+<main>
+  <header><h1 id="title">Overview</h1><span class="live">● Assistant live</span><a href="index.html">Open demo site ↗</a></header>
+
+  <section id="v-overview">
+    <div class="kpis" id="kpis"></div>
+    <div class="row">
+      <div class="card"><h3>Conversations · last 14 days</h3><div id="chart"></div></div>
+      <div class="card"><h3>What customers ask about</h3><div id="topics"></div></div>
+    </div>
+    <div class="row">
+      <div class="card"><h3>Recent conversations</h3><table id="recent"></table></div>
+      <div class="card"><h3>Knowledge base</h3><div id="kbmini"></div></div>
+    </div>
+  </section>
+
+  <section id="v-kb" class="hidden">
+    <div class="card"><h3>Add knowledge</h3>
+      <label class="drop" id="drop"><input type="file" id="file" multiple accept=".pdf,.docx,.txt,.md,.html" hidden />
+        📄 <b>Drop PDFs, Word, text or HTML files</b> or click to upload<br><small>Chunked, embedded and searchable in seconds</small></label>
+      <div class="flex" style="margin-top:12px"><input type="text" id="url" placeholder="https://yourcompany.com/faq" /><button class="btn" id="addUrl">Import web page</button></div>
+      <p class="muted" id="kbmsg"></p>
+      <div class="ro-note">🔒 This is a read-only demo, so uploading and removing documents is turned off. In your own copy you drag in PDFs, Word files or a web page URL and they're searchable within seconds.</div>
+    </div>
+    <div class="card" style="margin-top:16px"><h3>Documents</h3><table id="docs"></table></div>
+  </section>
+
+  <section id="v-convs" class="hidden">
+    <div class="row"><div class="card"><h3>All conversations</h3><table id="convs"></table></div>
+      <div class="card"><h3>Transcript</h3><div class="chat" id="transcript"><p class="muted">Select a conversation.</p></div></div></div>
+  </section>
+
+  <section id="v-leads" class="hidden"><div class="card"><h3>Captured leads</h3><table id="leads"></table></div></section>
+  <section id="v-tickets" class="hidden"><div class="card"><h3>Human hand-off tickets</h3><table id="tickets"></table></div></section>
+
+  <section id="v-test" class="hidden"><div class="card"><h3>Retrieval tester</h3>
+    <p class="muted">See exactly which passages the assistant would use (hybrid BM25 + embeddings, re-ranked).</p>
+    <div class="flex"><input type="text" id="q" placeholder="e.g. compressor warranty" /><button class="btn" id="go">Search</button></div>
+    <div id="hits"></div></div></section>
+
+  <section id="v-install" class="hidden"><div class="card"><h3>Add the assistant to any website</h3>
+    <p class="muted">Paste this before <code>&lt;/body&gt;</code>. Works with WordPress, Shopify, Wix, Webflow and custom sites.</p>
+    <pre id="snippet"></pre>
+    <p class="muted">Options: <code>data-color</code>, <code>data-title</code>, <code>data-greeting</code>, <code>data-starters</code> (separate with |).</p></div></section>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const api = (p, o) => (o && o.method && o.method !== 'GET') ? Promise.reject(new Error('This static preview is read-only.')) : (p.startsWith('/api/search') ? Promise.reject(new Error('The retrieval tester needs the live server. Run it locally (see README).')) : fetch('api/' + p.replace(/^\/api\//, '').split('?')[0] + '.json')).then((r) => { if (!r.ok) return r.json().then((e) => { throw new Error(e.detail || r.status); }); return r.json(); });
+const ago = (iso) => { const s = (Date.now() - new Date(iso)) / 1000; return s < 60 ? "just now" : s < 3600 ? `${Math.floor(s/60)} min ago` : s < 86400 ? `${Math.floor(s/3600)} h ago` : `${Math.floor(s/86400)} d ago`; };
+const titles = {overview:"Overview",kb:"Knowledge base",convs:"Conversations",leads:"Leads",tickets:"Tickets",test:"Retrieval tester",install:"Install widget"};
+
+document.querySelectorAll("aside button").forEach((b) => b.onclick = () => show(b.dataset.v));
+function show(v) {
+  document.querySelectorAll("aside button").forEach((b) => b.classList.toggle("on", b.dataset.v === v));
+  document.querySelectorAll("main > section").forEach((s) => s.classList.toggle("hidden", s.id !== "v-" + v));
+  $("#title").textContent = titles[v];
+  ({overview: loadOverview, kb: loadDocs, convs: loadConvs, leads: loadLeads, tickets: loadTickets}[v] || (() => {}))();
+}
+
+async function loadOverview() {
+  const s = await api("/api/stats");
+  const k = [["Conversations", s.conversations, `${s.messages} answers`], ["Resolved by AI", s.resolution_rate + "%", "no human needed"],
+    ["Leads captured", s.leads, "sales-ready"], ["Open tickets", s.open_tickets, `${s.escalations} escalations`],
+    ["Avg. confidence", s.avg_confidence, "retrieval score"], ["Avg. response", (s.avg_latency_ms/1000).toFixed(1) + "s", "end to end"]];
+  $("#kpis").innerHTML = k.map(([a,b,c]) => `<div class="kpi"><small>${a}</small><b>${b}</b><em>${c}</em></div>`).join("");
+  const max = Math.max(4, ...s.daily.map((d) => d.count)), w = 640, h = 180, bw = w / s.daily.length;
+  $("#chart").innerHTML = `<svg viewBox="0 0 ${w} ${h + 24}" width="100%">${s.daily.map((d, i) => {
+    const bh = (d.count / max) * h; return `<rect x="${i*bw+6}" y="${h-bh}" width="${bw-12}" height="${bh}" rx="5" fill="url(#gr)"><title>${d.day}: ${d.count}</title></rect>
+    <text x="${i*bw+bw/2}" y="${h+16}" font-size="10" text-anchor="middle" fill="#94a3b8">${d.day.slice(8)}</text>`; }).join("")}
+    <defs><linearGradient id="gr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f2a541"/><stop offset="1" stop-color="#e2572b"/></linearGradient></defs></svg>`;
+  const tmax = Math.max(1, ...s.top_topics.map((t) => t.count));
+  $("#topics").innerHTML = s.top_topics.map((t) => `<div class="bar"><span>${esc(t.term)}</span><div style="width:${(t.count/tmax)*70}%"></div><small>${t.count}</small></div>`).join("") || '<p class="muted">No questions yet.</p>';
+  const convs = await api("/api/conversations");
+  $("#recent").innerHTML = "<tr><th>First question</th><th>Status</th><th>When</th></tr>" + convs.slice(0, 6).map((c) =>
+    `<tr class="click" onclick="show('convs');openConv('${c.id}')"><td>${esc(c.first_question || "(empty)")}</td><td><span class="pill ${c.status}">${c.status}</span></td><td class="muted">${ago(c.created_at)}</td></tr>`).join("");
+  const docs = await api("/api/documents");
+  $("#kbmini").innerHTML = docs.map((d) => `<div class="bar"><span style="width:auto;flex:1">📄 ${esc(d.name)}</span><small>${d.chunk_count} chunks</small></div>`).join("") + `<p class="muted">${s.documents} sources · ${s.chunks} searchable chunks</p>`;
+}
+
+async function loadDocs() {
+  const docs = await api("/api/documents");
+  $("#docs").innerHTML = "<tr><th>Name</th><th>Type</th><th>Chunks</th><th>Added</th><th></th></tr>" + docs.map((d) =>
+    `<tr><td>📄 ${esc(d.name)}</td><td><span class="pill normal">${d.source_type}</span></td><td>${d.chunk_count}</td><td class="muted">${ago(d.created_at)}</td>
+     <td><button class="btn ghost" onclick="delDoc('${d.id}')">Remove</button></td></tr>`).join("");
+}
+async function delDoc(id) { await api(`/api/documents/${id}`, {method: "DELETE"}); loadDocs(); }
+async function upload(files) {
+  if (!files.length) return; const fd = new FormData(); [...files].forEach((f) => fd.append("files", f));
+  $("#kbmsg").textContent = "Indexing…";
+  try { const r = await api("/api/documents", {method: "POST", body: fd}); $("#kbmsg").textContent = "Added: " + r.map((d) => `${d.name} (${d.chunks} chunks)`).join(", "); }
+  catch (e) { $("#kbmsg").textContent = "Error: " + e.message; }
+  loadDocs();
+}
+$("#file").onchange = (e) => upload(e.target.files);
+$("#drop").ondragover = (e) => e.preventDefault();
+$("#drop").ondrop = (e) => { e.preventDefault(); upload(e.dataTransfer.files); };
+$("#addUrl").onclick = async () => {
+  $("#kbmsg").textContent = "Fetching page…";
+  try { const d = await api("/api/documents/url", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({url: $("#url").value})});
+    $("#kbmsg").textContent = `Added ${d.name} (${d.chunks} chunks)`; } catch (e) { $("#kbmsg").textContent = "Error: " + e.message; }
+  loadDocs();
+};
+
+// Minimal markdown for transcripts: **bold**, "- " bullets, line breaks, [n] citations.
+const mdLite = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/^\s*[-•]\s+/gm, "• ")
+  .replace(/\[(\d+)\]/g, '<sup style="color:var(--g);font-weight:700">[$1]</sup>').replace(/\n/g, "<br>");
+async function loadConvs() {
+  const convs = await api("/api/conversations");
+  $("#convs").innerHTML = "<tr><th>First question</th><th>Msgs</th><th>Status</th><th>When</th></tr>" + convs.map((c) =>
+    `<tr class="click" onclick="openConv('${c.id}')"><td>${esc(c.first_question || "(empty)")}</td><td>${c.messages}</td><td><span class="pill ${c.status}">${c.status}</span></td><td class="muted">${ago(c.created_at)}</td></tr>`).join("");
+}
+async function openConv(id) {
+  const msgs = await api(`/api/conversations/${id}`);
+  $("#transcript").innerHTML = msgs.map((m) => `<div class="m ${m.role}">${mdLite(m.content)}${m.role === "assistant" ?
+    `<div class="meta">confidence ${m.confidence ?? "–"} · ${m.latency_ms ? (m.latency_ms/1000).toFixed(1) + "s" : ""}${m.action && m.action !== "none" ? ` · <b>${m.action}</b>` : ""}
+     ${m.sources.filter((s) => s.cited).map((s) => ` · 📄 ${esc(s.doc)}${s.page ? " p." + s.page : ""}`).join("")}</div>` : ""}</div>`).join("");
+}
+
+async function loadLeads() {
+  const l = await api("/api/leads");
+  $("#leads").innerHTML = "<tr><th>Name</th><th>Email</th><th>Phone</th><th>Interested in</th><th>When</th></tr>" + (l.map((x) =>
+    `<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.email)}</td><td>${esc(x.phone || "–")}</td><td>${esc(x.interest)}</td><td class="muted">${ago(x.created_at)}</td></tr>`).join("") || '<tr><td class="muted">No leads yet.</td></tr>');
+}
+async function loadTickets() {
+  const t = await api("/api/tickets");
+  $("#tickets").innerHTML = "<tr><th>#</th><th>Summary</th><th>Priority</th><th>Status</th><th>When</th><th></th></tr>" + (t.map((x) =>
+    `<tr><td>${x.id}</td><td>${esc(x.summary)}</td><td><span class="pill ${x.priority}">${x.priority}</span></td><td><span class="pill ${x.status}">${x.status.replace("_"," ")}</span></td>
+     <td class="muted">${ago(x.created_at)}</td><td>${x.status !== "resolved" ? `<button class="btn ghost" onclick="resolveT(${x.id})">Resolve</button>` : ""}</td></tr>`).join("") || '<tr><td class="muted">No tickets.</td></tr>');
+}
+async function resolveT(id) { await api(`/api/tickets/${id}`, {method: "PATCH", headers: {"Content-Type": "application/json"}, body: JSON.stringify({status: "resolved"})}); loadTickets(); }
+
+$("#go").onclick = async () => {
+  const hits = await api("/api/search?q=" + encodeURIComponent($("#q").value));
+  $("#hits").innerHTML = hits.map((h, i) => `<div class="hit"><b>#${i+1} · score ${h.score}</b> · ${esc(h.doc_name)}${h.page ? " p." + h.page : ""}<br>${esc(h.text)}</div>`).join("") || '<p class="muted">No results.</p>';
+};
+$("#snippet").textContent = `<script src="${location.origin}/widget.js" defer\n  data-title="Your Assistant"\n  data-color="#e2572b" data-color2="#1f4d3a"\n  data-starters="Track my order|Return policy|Talk to sales"><\/script>`;
+loadOverview();
+api("/api/config").then((c) => { if (c.read_only) document.body.classList.add("ro"); if (c.read_only) $("header .live").insertAdjacentHTML("afterend",
+  '<span class="live" style="background:#fff3e8;color:#b4471f" title="Public demo: viewing only">🔒 Read-only demo</span>'); });
+</script>
+</body>
+</html>

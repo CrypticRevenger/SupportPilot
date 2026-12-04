@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Brightleaf · Appliances made for real homes (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#f7f2ea; --card:#fffdf8; --ink:#1c1f2a; --mut:#6b6a72; --line:#e7dfd2;
+    --ember:#e2572b; --amber:#f2a541; --pine:#1f4d3a; --sage:#cfdcc8; --blush:#f6d7c6;
+  }
+  *{box-sizing:border-box}html{scroll-behavior:smooth}
+  body{margin:0;font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);overflow-x:hidden}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:-.02em}
+  /* paper grain */
+  body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;z-index:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  main,nav,footer,.strip{position:relative;z-index:1}
+
+  .strip{background:var(--ink);color:#e9e2d6;font-size:13px;text-align:center;padding:8px}
+  .strip b{color:var(--amber)}
+
+  nav{display:flex;align-items:center;gap:30px;padding:16px 6vw;position:sticky!important;top:0;z-index:40!important;
+    background:rgba(247,242,234,.82);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+  nav.scrolled{border-color:var(--line)}
+  .modal .btn,.btn{white-space:nowrap}
+  .logo{font-family:Fraunces,serif;font-size:26px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .logo i{width:30px;height:30px;border-radius:50% 0 50% 50%;background:linear-gradient(140deg,var(--amber),var(--ember));transform:rotate(-45deg);display:inline-block}
+  nav a{color:var(--ink);text-decoration:none;font-size:15px;opacity:.75;position:relative}
+  nav a:hover{opacity:1}nav a:after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--ember);transition:width .25s}
+  nav a:hover:after{width:100%}
+  .cart{margin-left:auto;display:flex;gap:10px;align-items:center}
+  .pillbtn{border:1.5px solid var(--ink);border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px;background:transparent;cursor:pointer}
+  .pillbtn.dark{background:var(--ink);color:var(--paper)}
+
+  /* HERO */
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding:30px 6vw 70px;min-height:600px;position:relative}
+  .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;z-index:-1}
+  .b1{width:460px;height:460px;right:6%;top:4%;background:radial-gradient(circle at 30% 30%,var(--amber),var(--ember) 70%)}
+  .b2{width:300px;height:300px;right:32%;bottom:0;background:radial-gradient(circle,var(--sage),transparent 70%)}
+  .eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pine)}
+  .eyebrow:before{content:"";width:28px;height:2px;background:var(--pine)}
+  .hero h1{font-size:clamp(44px,5.4vw,76px);line-height:.98;margin:16px 0 18px}
+  .hero h1 span{background:linear-gradient(95deg,var(--ember),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic}
+  .hero p{font-size:18px;line-height:1.6;color:var(--mut);max-width:500px}
+  .ctas{display:flex;gap:14px;margin-top:28px;align-items:center}
+  .btn{border:0;border-radius:14px;padding:15px 24px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;transition:transform .2s, box-shadow .2s}
+  .btn.primary{background:linear-gradient(120deg,var(--ember),#ee7a35 55%,var(--amber));color:#fff;box-shadow:0 12px 30px -10px rgba(226,87,43,.7)}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 18px 34px -10px rgba(226,87,43,.8)}
+  .btn.link{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+  .proof{display:flex;gap:28px;margin-top:38px}
+  .proof b{font-family:Fraunces,serif;font-size:30px;display:block}.proof small{color:var(--mut)}
+
+  /* 3D FRIDGE */
+  .stage{perspective:1400px;height:520px;display:grid;place-items:center;position:relative}
+  .hint{position:absolute;bottom:6px;font-size:13px;color:var(--mut);background:var(--card);padding:6px 12px;border-radius:999px;border:1px solid var(--line)}
+  .fridge{--w:190px;--h:380px;--d:150px;width:var(--w);height:var(--h);position:relative;transform-style:preserve-3d;
+    transform:rotateX(-8deg) rotateY(-28deg);transition:transform .35s ease-out;cursor:pointer}
+  .face{position:absolute;border-radius:14px}
+  .front,.back{width:var(--w);height:var(--h)}
+  .side{width:var(--d);height:var(--h);left:calc((var(--w) - var(--d))/2)}
+  .topf{width:var(--w);height:var(--d);top:calc((var(--h) - var(--d))/2)}
+  .back{transform:translateZ(calc(var(--d)/-2)) rotateY(180deg);background:#c9c2b6}
+  .right{transform:rotateY(90deg) translateZ(calc(var(--w)/2));background:linear-gradient(90deg,#d9d2c5,#c7bfb1)}
+  .left{transform:rotateY(-90deg) translateZ(calc(var(--w)/2));background:linear-gradient(90deg,#c7bfb1,#e4ddd1)}
+  .topf{transform:rotateX(90deg) translateZ(calc(var(--h)/2));background:#efe9de}
+  .inside{transform:translateZ(calc(var(--d)/2 - 2px));width:var(--w);height:var(--h);background:linear-gradient(#fff7ea,#f3ead9);overflow:hidden;
+    box-shadow:inset 0 0 30px rgba(0,0,0,.12)}
+  .shelf{position:absolute;left:10px;right:10px;height:6px;background:rgba(31,77,58,.18);border-radius:3px}
+  .item{position:absolute;font-size:30px}
+  .door{position:absolute;left:0;width:var(--w);transform-origin:left center;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1);
+    transform:translateZ(calc(var(--d)/2))}
+  .door .panel{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;
+    background:linear-gradient(135deg,var(--pine) 0%,#2c6a50 55%,#1a3f30 100%);box-shadow:inset -8px 0 0 rgba(0,0,0,.15)}
+  .door .panel:after{content:"";position:absolute;right:16px;top:22%;width:7px;height:34%;border-radius:4px;background:linear-gradient(#f2a541,#e2572b)}
+  .door .inner{position:absolute;inset:0;border-radius:14px;transform:rotateY(180deg);backface-visibility:hidden;background:#e9e1d3}
+  .d1{top:0;height:36%}.d2{top:37%;height:63%}
+  .fridge.open .d1{transform:translateZ(calc(var(--d)/2)) rotateY(-110deg)}
+  .fridge.open .d2{transform:translateZ(calc(var(--d)/2)) rotateY(-100deg)}
+  .badge3d{position:absolute;right:4%;top:14%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;
+    box-shadow:0 16px 30px -18px rgba(28,31,42,.5);font-size:13px;animation:float 5s ease-in-out infinite}
+  .badge3d b{display:block;font-size:15px}
+  .badge3d.two{left:2%;right:auto;top:auto;bottom:16%;animation-delay:-2.5s}
+  @keyframes float{50%{transform:translateY(-10px)}}
+
+  /* MARQUEE */
+  .marquee{border-block:1.5px solid var(--ink);overflow:hidden;background:var(--amber);white-space:nowrap}
+  .marquee div{display:inline-block;padding:14px 0;animation:mq 28s linear infinite;font-family:Fraunces,serif;font-size:22px}
+  .marquee span{margin:0 26px}
+  @keyframes mq{to{transform:translateX(-50%)}}
+
+  /* PRODUCTS */
+  section.shop{padding:80px 6vw}
+  .head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px}
+  .head h2{font-size:46px;margin:0}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap}
+  .tabs button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-family:inherit;font-weight:500;cursor:pointer}
+  .tabs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .p{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;transform-style:preserve-3d;transition:transform .15s, box-shadow .3s;will-change:transform}
+  .p:hover{box-shadow:0 30px 50px -30px rgba(28,31,42,.45)}
+  .p .pic{height:190px;border-radius:16px;display:grid;place-items:center;font-size:68px;transform:translateZ(30px)}
+  .p:nth-child(4n+1) .pic{background:linear-gradient(150deg,var(--blush),#f2b896)}
+  .p:nth-child(4n+2) .pic{background:linear-gradient(150deg,var(--sage),#a9c2a1)}
+  .p:nth-child(4n+3) .pic{background:linear-gradient(150deg,#f8e2b0,var(--amber))}
+  .p:nth-child(4n+4) .pic{background:linear-gradient(150deg,#dcd3f0,#b9a9e0)}
+  .p h3{font-size:19px;margin:14px 4px 4px}.p small{color:var(--mut);margin:0 4px}
+  .p .row{display:flex;align-items:center;justify-content:space-between;margin:14px 4px 4px}
+  .p .price{font-weight:700;font-size:18px}
+  .p .add{width:38px;height:38px;border-radius:12px;border:0;background:var(--ink);color:var(--paper);font-size:20px;cursor:pointer}
+  .p.hide{display:none}
+
+  /* PROMISE */
+  .promise{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:0 6vw 90px}
+  .pr{border-radius:24px;padding:28px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
+  .pr h3{font-size:28px;margin:0}.pr p{margin:0;line-height:1.55}
+  .pr.a{background:var(--pine);color:#eef3ec}.pr.b{background:var(--blush)}.pr.c{background:var(--ink);color:#efe8dc}
+  .pr .n{font-family:Fraunces,serif;font-size:60px;line-height:1}
+  .pr.c .n{background:linear-gradient(90deg,var(--ember),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s, transform .7s}.reveal.in{opacity:1;transform:none}
+
+  .p{cursor:pointer}.p .add{transition:transform .15s}.p .add:hover{transform:scale(1.1);background:var(--ember)}
+  .logo{cursor:pointer}
+  /* cart drawer */
+  .veil{position:fixed;inset:0;background:rgba(28,31,42,.45);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
+  .veil.on{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:400px;max-width:92vw;background:var(--card);z-index:60;transform:translateX(105%);
+    transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 60px -30px rgba(0,0,0,.5)}
+  .drawer.on{transform:none}
+  .drawer header{display:flex;align-items:center;justify-content:space-between;padding:22px;border-bottom:1px solid var(--line)}
+  .drawer header h3{margin:0;font-size:26px}
+  .x{border:0;background:none;font-size:28px;cursor:pointer;line-height:1}
+  .lines{flex:1;overflow:auto;padding:10px 22px}
+  .line{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .line .ic{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-size:28px;background:var(--blush)}
+  .line b{display:block}.line small{color:var(--mut)}
+  .qty{display:flex;align-items:center;gap:6px}.qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:700}
+  .empty{text-align:center;color:var(--mut);padding:60px 10px}
+  .sum{padding:20px 22px 96px;border-top:1px solid var(--line)}
+  .sum .t{display:flex;justify-content:space-between;font-size:18px;font-weight:700;margin-bottom:6px}
+  .sum small{color:var(--mut);display:block;margin-bottom:14px}
+  .sum .btn{width:100%}
+  .note{background:#fff3e8;border:1px solid #f6c9a3;border-radius:12px;padding:12px;font-size:13.5px;margin-top:12px;display:none}
+  /* quick view */
+  .modal{position:fixed;left:50%;top:50%;width:760px;max-width:94vw;background:var(--card);border-radius:26px;z-index:60;display:grid;grid-template-columns:1fr 1fr;
+    overflow:hidden;transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;transition:all .3s}
+  .modal.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+  .modal .big{display:grid;place-items:center;font-size:120px;min-height:360px}
+  .modal .info{padding:30px;display:flex;flex-direction:column;gap:12px}
+  .modal h3{font-size:32px;margin:0}.modal .price{font-size:24px;font-weight:700}
+  .modal ul{margin:0;padding-left:18px;color:var(--mut);line-height:1.7}
+  .modal .x{position:absolute;right:16px;top:12px}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:14px;
+    z-index:70;transition:transform .35s cubic-bezier(.2,.8,.2,1);font-size:14px;display:flex;gap:10px;align-items:center}
+  .toast.on{transform:translate(-50%,0)}.toast b{color:var(--amber)}
+  .bump{animation:bump .4s}@keyframes bump{40%{transform:scale(1.15)}}
+  footer{background:var(--ink);color:#bdb6aa;padding:40px 6vw;display:flex;justify-content:space-between;font-size:14px}
+  footer b{font-family:Fraunces,serif;color:#fff;font-size:22px}
+  @media (max-width:900px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.promise{grid-template-columns:1fr}nav a{display:none}}
+</style>
+</head>
+<body>
+<div class="strip">This is a <b>demo store</b> for SupportPilot. Brightleaf is a fictional brand. Static preview with recorded AI answers · <a href="dashboard.html" style="color:var(--amber)">see the admin dashboard</a> · <a href="https://github.com/CrypticRevenger/SupportPilot" style="color:var(--amber)">source code</a></div>
+<nav>
+  <div class="logo" onclick="scrollTo({top:0,behavior:'smooth'})"><i></i>Brightleaf</div>
+  <a href="#shop" data-nav="cool">Refrigerators</a><a href="#shop" data-nav="laundry">Laundry</a><a href="#shop" data-nav="cool">Cooling</a><a href="#shop" data-nav="kitchen">Kitchen</a><a href="#promise">Why us</a>
+  <div class="cart"><button class="pillbtn" onclick="SupportPilot.open()">Help</button><button class="pillbtn dark" id="cartBtn">Cart · <span id="cartCount">0</span></button></div>
+</nav>
+
+<main>
+<section class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div>
+    <span class="eyebrow">Winter collection 2026</span>
+    <h1>Appliances that feel like <span>home</span>, not hardware.</h1>
+    <p>Quiet, efficient machines with free installation, a 2-year warranty and 5 years on every motor and compressor. Questions? Our assistant answers in seconds, any time.</p>
+    <div class="ctas"><button class="btn primary" onclick="location.href='#shop'">Shop the collection</button>
+      <button class="btn link" onclick="SupportPilot.open()">Ask Leafy anything</button></div>
+    <div class="proof"><div><b data-count="48">0</b><small>hour installation</small></div><div><b data-count="5">0</b><small>year motor warranty</small></div><div><b data-count="30">0</b><small>day easy returns</small></div></div>
+  </div>
+  <div class="stage" id="stage">
+    <div class="badge3d"><b>❄ Inverter compressor</b>40% lower power bills</div>
+    <div class="badge3d two"><b>⭐ 4.8 / 5</b>from 12,000+ homes</div>
+    <div class="fridge" id="fridge" title="Click to open">
+      <div class="face back"></div><div class="face side right"></div><div class="face side left"></div><div class="face topf"></div>
+      <div class="face inside">
+        <div class="shelf" style="top:34%"></div><div class="shelf" style="top:60%"></div><div class="shelf" style="top:84%"></div>
+        <span class="item" style="left:22px;top:16%">🧃</span><span class="item" style="left:84px;top:18%">🧀</span>
+        <span class="item" style="left:30px;top:44%">🥦</span><span class="item" style="left:100px;top:43%">🍉</span>
+        <span class="item" style="left:46px;top:68%">🥛</span><span class="item" style="left:112px;top:69%">🍓</span>
+      </div>
+      <div class="door d1"><div class="panel"></div><div class="inner"></div></div>
+      <div class="door d2"><div class="panel"></div><div class="inner"></div></div>
+    </div>
+    <span class="hint">Move your mouse · click to open the doors</span>
+  </div>
+</section>
+
+<div class="marquee"><div>
+  <span>Free installation ✦</span><span>5-year motor warranty ✦</span><span>30-day returns ✦</span><span>Next-day delivery in 12 cities ✦</span><span>Bulk pricing for hotels & offices ✦</span>
+  <span>Free installation ✦</span><span>5-year motor warranty ✦</span><span>30-day returns ✦</span><span>Next-day delivery in 12 cities ✦</span><span>Bulk pricing for hotels & offices ✦</span>
+</div></div>
+
+<section class="shop" id="shop">
+  <div class="head reveal"><h2>Bestsellers</h2>
+    <div class="tabs"><button class="on" data-f="all">All</button><button data-f="cool">Cooling</button><button data-f="laundry">Laundry</button><button data-f="kitchen">Kitchen</button></div></div>
+  <div class="grid">
+    <div class="p reveal" data-c="cool"><div class="pic">🧊</div><h3>FrostFree 340L</h3><small>Inverter · convertible freezer</small><div class="row"><span class="price">₹32,990</span><button class="add">+</button></div></div>
+    <div class="p reveal" data-c="laundry"><div class="pic">🫧</div><h3>AquaWave 8kg</h3><small>Front load · steam wash</small><div class="row"><span class="price">₹36,490</span><button class="add">+</button></div></div>
+    <div class="p reveal" data-c="cool"><div class="pic">🌬️</div><h3>CoolBreeze 1.5T</h3><small>5-star split AC · Wi-Fi</small><div class="row"><span class="price">₹41,990</span><button class="add">+</button></div></div>
+    <div class="p reveal" data-c="kitchen"><div class="pic">☕</div><h3>BrewMate Kettle</h3><small>1.7L · auto shut-off</small><div class="row"><span class="price">₹1,499</span><button class="add">+</button></div></div>
+    <div class="p reveal" data-c="cool"><div class="pic">🧊</div><h3>DuoCool 580L</h3><small>Side-by-side · app control</small><div class="row"><span class="price">₹74,990</span><button class="add">+</button></div></div>
+    <div class="p reveal" data-c="laundry"><div class="pic">👕</div><h3>AquaWave 7kg</h3><small>Top load · 15-min quick wash</small><div class="row"><span class="price">₹19,990</span><button class="add">+</button></div></div>
+    <div class="p reveal" data-c="cool"><div class="pic">❄️</div><h3>CoolBreeze 1T</h3><small>3-star split AC</small><div class="row"><span class="price">₹31,490</span><button class="add">+</button></div></div>
+    <div class="p reveal" data-c="kitchen"><div class="pic">🥤</div><h3>MixPro 750W</h3><small>3 jars · overload guard</small><div class="row"><span class="price">₹3,299</span><button class="add">+</button></div></div>
+  </div>
+</section>
+
+<section class="promise" id="promise">
+  <div class="pr a reveal"><span class="n">48h</span><div><h3>Installed, not just delivered</h3><p>Our technicians set up every large appliance within two days, free.</p></div></div>
+  <div class="pr b reveal"><span class="n">5 yrs</span><div><h3>Motors that keep going</h3><p>Every compressor and motor is covered for five full years.</p></div></div>
+  <div class="pr c reveal"><span class="n">24/7</span><div><h3>Answers at midnight</h3><p>Leafy, our AI assistant, answers from our real policies and hands you to a human when needed.</p></div></div>
+</section>
+</main>
+
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+  <header><h3>Your cart</h3><button class="x" data-close>×</button></header>
+  <div class="lines" id="lines"></div>
+  <div class="sum"><div class="t"><span>Total</span><span id="total">₹0</span></div>
+    <small>Free delivery above ₹999 · free installation on large appliances</small>
+    <button class="btn primary" id="checkout">Checkout</button>
+    <div class="note" id="note">This is a demo store, so no real order is placed. Buying in bulk? <a href="#" id="askSales">Ask Leafy for a business quote →</a></div></div>
+</aside>
+<div class="modal" id="modal" role="dialog"><button class="x" data-close>×</button>
+  <div class="big" id="mPic"></div>
+  <div class="info"><small id="mCat" style="color:var(--pine);font-weight:700;text-transform:uppercase;letter-spacing:.08em"></small>
+    <h3 id="mName"></h3><span class="price" id="mPrice"></span>
+    <ul><li>Free installation within 48 hours</li><li>2-year warranty · 5 years on motor/compressor</li><li>30-day easy returns</li></ul>
+    <div style="display:flex;gap:10px;margin-top:auto"><button class="btn primary" id="mAdd">Add to cart</button><button class="btn link" id="mAsk">Ask Leafy about this</button></div></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<footer><div><b>Brightleaf</b><br>Fictional brand · SupportPilot demo</div><div>Made to show how one line of code adds an AI support agent to any website.</div></footer>
+
+<script>
+// 3D fridge follows the mouse; click toggles the doors
+const fridge = document.getElementById("fridge"), stage = document.getElementById("stage");
+stage.addEventListener("mousemove", (e) => {
+  const r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+  fridge.style.transform = `rotateX(${-8 - y * 14}deg) rotateY(${-28 + x * 40}deg)`;
+});
+stage.addEventListener("mouseleave", () => fridge.style.transform = "");
+fridge.addEventListener("click", () => fridge.classList.toggle("open"));
+setTimeout(() => fridge.classList.add("open"), 900);
+setTimeout(() => fridge.classList.remove("open"), 3200);
+
+// tilt cards
+document.querySelectorAll(".p").forEach((c) => {
+  c.addEventListener("mousemove", (e) => { const r = c.getBoundingClientRect();
+    c.style.transform = `perspective(700px) rotateY(${((e.clientX - r.left) / r.width - .5) * 14}deg) rotateX(${-((e.clientY - r.top) / r.height - .5) * 14}deg)`; });
+  c.addEventListener("mouseleave", () => c.style.transform = "");
+});
+
+// category filter (tabs + top navigation)
+function filter(f) {
+  document.querySelectorAll(".tabs button").forEach((x) => x.classList.toggle("on", x.dataset.f === f));
+  document.querySelectorAll(".p").forEach((p) => p.classList.toggle("hide", f !== "all" && p.dataset.c !== f));
+}
+document.querySelectorAll(".tabs button").forEach((b) => b.onclick = () => filter(b.dataset.f));
+document.querySelectorAll("[data-nav]").forEach((a) => a.onclick = () => filter(a.dataset.nav));
+
+// cart
+const fmt = (n) => "₹" + n.toLocaleString("en-IN");
+const products = [...document.querySelectorAll(".p")].map((p, i) => ({
+  id: i, el: p, name: p.querySelector("h3").textContent, desc: p.querySelector("small").textContent, icon: p.querySelector(".pic").textContent,
+  price: +p.querySelector(".price").textContent.replace(/[^\d]/g, ""), cat: p.dataset.c,
+  bg: getComputedStyle(p.querySelector(".pic")).backgroundImage }));
+const cart = JSON.parse(localStorage.getItem("bl_cart") || "{}");
+const $ = (s) => document.querySelector(s);
+function save() { localStorage.setItem("bl_cart", JSON.stringify(cart)); render(); }
+function render() {
+  const ids = Object.keys(cart).filter((k) => cart[k] > 0), count = ids.reduce((a, k) => a + cart[k], 0);
+  $("#cartCount").textContent = count;
+  $("#total").textContent = fmt(ids.reduce((a, k) => a + products[k].price * cart[k], 0));
+  $("#lines").innerHTML = ids.length ? ids.map((k) => { const p = products[k]; return `<div class="line"><div class="ic" style="background-image:${p.bg}">${p.icon}</div>
+    <div><b>${p.name}</b><small>${fmt(p.price)} · ${p.desc}</small></div>
+    <div class="qty"><button data-dec="${k}">−</button><span>${cart[k]}</span><button data-inc="${k}">+</button></div></div>`; }).join("")
+    : '<div class="empty">🛒<br><br>Your cart is empty.<br>Tap <b>+</b> on any product to add it.</div>';
+  $("#checkout").disabled = !ids.length; $("#checkout").style.opacity = ids.length ? 1 : .5;
+}
+function add(id) {
+  cart[id] = (cart[id] || 0) + 1; save();
+  const b = $("#cartBtn"); b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump");
+  toast(`Added <b>${products[id].name}</b> to cart`);
+}
+let tt; function toast(html) { const t = $("#toast"); t.innerHTML = html; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2200); }
+function openPanel(el) { SupportPilot.close(); $("#veil").classList.add("on"); el.classList.add("on"); }
+function closeAll() { ["#veil", "#drawer", "#modal"].forEach((s) => $(s).classList.remove("on")); $("#note").style.display = "none"; }
+$("#cartBtn").onclick = () => openPanel($("#drawer"));
+$("#veil").onclick = closeAll;
+document.querySelectorAll("[data-close]").forEach((b) => b.onclick = closeAll);
+document.addEventListener("keydown", (e) => e.key === "Escape" && closeAll());
+$("#lines").onclick = (e) => { const i = e.target.dataset.inc, d = e.target.dataset.dec;
+  if (i) { cart[i]++; save(); } if (d) { cart[d]--; save(); } };
+addEventListener("scroll", () => document.querySelector("nav").classList.toggle("scrolled", scrollY > 10), {passive: true});
+$("#checkout").onclick = () => { $("#note").style.display = "block"; };
+$("#askSales").onclick = (e) => { e.preventDefault(); closeAll();
+  const items = Object.keys(cart).filter((k) => cart[k] > 0).map((k) => `${cart[k]} x ${products[k].name}`).join(", ");
+  SupportPilot.setContext(`Cart: ${items}`);
+  SupportPilot.open(); SupportPilot.send(`I'd like a business quote for: ${items}`, { context: `Cart: ${items}` }); };
+
+// product quick view
+let current = null;
+products.forEach((p) => {
+  p.el.querySelector(".add").onclick = (e) => { e.stopPropagation(); add(p.id); };
+  p.el.onclick = () => { current = p; $("#mPic").textContent = p.icon; $("#mPic").style.backgroundImage = p.bg;
+    $("#mName").textContent = p.name; $("#mPrice").textContent = fmt(p.price); $("#mCat").textContent = p.desc; openPanel($("#modal")); };
+});
+$("#mAdd").onclick = () => { add(current.id); closeAll(); };
+const KIND = { "FrostFree": "refrigerator, large appliance", "DuoCool": "refrigerator, large appliance",
+  "AquaWave": "washing machine, large appliance", "CoolBreeze": "split air conditioner, large appliance",
+  "BrewMate": "electric kettle, small appliance", "MixPro": "mixer grinder, small appliance" };
+const productContext = (p) => `${p.name} — ${KIND[p.name.split(" ")[0]] || "appliance"} (${p.desc}, ${fmt(p.price)})`;
+$("#mAsk").onclick = () => {
+  const p = current; closeAll();
+  SupportPilot.setContext(productContext(p));          // Leafy now knows which product you mean
+  SupportPilot.open();
+  SupportPilot.send(`Tell me about the ${p.name}: key features, warranty and delivery time.`, { context: productContext(p) });
+};
+render();
+
+// scroll reveal + counters
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold: .15});
+document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + "ms"; io.observe(el); });
+document.querySelectorAll("[data-count]").forEach((el) => { const to = +el.dataset.count; let n = 0;
+  const t = setInterval(() => { n += Math.ceil(to / 30); if (n >= to) { n = to; clearInterval(t); } el.textContent = n; }, 35); });
+</script>
+<script src="widget.js" defer data-replay="replay.json"
+  data-title="Leafy · Brightleaf Help"
+  data-color="#e2572b" data-color2="#1f4d3a"
+  data-greeting="Hi! I'm **Leafy** 🍃, Brightleaf's assistant. Ask me about returns, warranty, delivery or products. I answer from our official policies."
+  data-starters="What's your return policy if my fridge arrives damaged?|Is my washing machine motor covered?|Bulk pricing for a 40-room hotel"></script>
+</body>
+</html>
